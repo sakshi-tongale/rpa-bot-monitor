@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RPA Bot Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>RPA Bot Monitor</h1>
+    <p>Track your automation bots and send clear status updates to stakeholders.</p>
+  </header>
+
+  <main>
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>Bots</h2>
+      <table>
+        <thead>
+          <tr><th>Bot</th><th>Owner</th><th>Process</th><th>Runs (7d)</th><th>Success</th><th>Hours saved</th></tr>
+        </thead>
+        <tbody id="bot-rows"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>No bots yet. Add your first bot below.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Add a bot</h2>
+        <form id="bot-form">
+          <label>Name <input name="name" required maxlength="100" placeholder="Invoice Validator" /></label>
+          <label>Owner <input name="owner" required maxlength="100" placeholder="Sakshi" /></label>
+          <label>Process <input name="process" required maxlength="200" placeholder="Validates claim records" /></label>
+          <label>Manual minutes saved per run <input name="manualMinutesPerRun" type="number" min="0" value="30" required /></label>
+          <button type="submit">Add bot</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Log a run</h2>
+        <form id="run-form">
+          <label>Bot <select name="botId" id="bot-select" required></select></label>
+          <label>Status
+            <select name="status" id="status-select">
+              <option value="success">Success</option>
+              <option value="failed">Failed</option>
+            </select>
+          </label>
+          <label>Records processed <input name="recordsProcessed" type="number" min="0" value="0" /></label>
+          <label id="error-label" hidden>Error message <input name="error" maxlength="300" placeholder="Login timeout on portal" /></label>
+          <button type="submit">Log run</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Stakeholder update</h2>
+      <p class="muted">Plain-language summary you can paste into an email or Teams message.</p>
+      <button id="report-btn">Generate update</button>
+      <button id="copy-btn" class="secondary" hidden>Copy</button>
+      <pre id="report-output" hidden></pre>
+    </section>
+
+    <p id="message" role="status" class="muted"></p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
