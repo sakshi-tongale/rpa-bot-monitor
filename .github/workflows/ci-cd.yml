@@ -34,7 +34,7 @@ jobs:
   deploy-azure:
     name: Deploy to Azure App Service
     needs: [test, docker]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_TO_AZURE == 'true'
     runs-on: ubuntu-latest
     environment: production
     steps:
